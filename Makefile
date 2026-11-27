@@ -1,4 +1,4 @@
-TARGET = my_ngram
+TARGET = my_mastermind
 CFLAGS = -Wall -Wextra -Werror
 SRC = main.c
 OBJ = main.o
