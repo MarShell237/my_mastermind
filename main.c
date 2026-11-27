@@ -4,11 +4,12 @@
 
 int main(int ac, char** av){
     int attemps = 10;
-    char code[5] = "1234";
+    char* code = "1234";
     for (int i = 1; i < ac - 1; i++) {
         if(strcmp(av[i], "-c") == 0) {
             // printf("-c ,i: %d, i+1: %d, av[i+1]: %s\n", i, i+1, av[i+1]);
-            strcpy(code, av[i+1]);
+            // strcpy(code, av[i+1]);
+            code = av[i+1];
         }
         // else strcpy(code, "1234");   
 
