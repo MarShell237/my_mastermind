@@ -2,6 +2,7 @@
 #include "string.h"
 #include "stdlib.h"
 #include "time.h"
+#include <unistd.h>
 
 char my_itoa(int my_integer){
     switch (my_integer) {
@@ -16,6 +17,15 @@ char my_itoa(int my_integer){
         case 8: return '8'; break;
         default: return '\0';
     }
+}
+
+int validate_stdin(char* tmp, int index){
+    if(index != 4) return 1;
+
+    for (int t = 0; t < index; t++) 
+        if (tmp[t] < '0' || tmp[t] > '8') return 1;
+
+    return 0;
 }
 
 int main(int ac, char** av){
@@ -37,5 +47,48 @@ int main(int ac, char** av){
 
     printf("code: %s, attemps: %d\n", code, attemps);
     printf("Will you find the secret code?\nPlease enter a valid guess\n");
+    for (int l = 0; l < attemps; l++) {
+        printf("---\nRound %d\n", l);
+        while (1) {
+            // printf(">");
+            char c;
+            int read_output = 1;
+            int index = 0;
+            char tmp[10];
+            while (read_output > 0) {
+                read_output = read(0, &c, 1);
+                if(c == '\n') break;
+                if(index < 10){
+                    tmp[index] = c;
+                    index++;
+                }
+            }
+            tmp[index] = '\0';
+            if (read_output <= 0) {
+                return 0;
+            }
+            // if(index != 4){
+            //     printf("Wrong input!\n");
+            //     continue;
+            // }
+            // for (int t = 0; t < index; t++) {
+            //     if (tmp[t] < '0' || tmp[t] > '8') {
+            //         printf("Wrong input!\n");
+            //         continue;
+            //     }
+            // }
+            // printf("COMPARE {%d}\n", strcmp(code, tmp));
+            if (validate_stdin(tmp, index) == 1) {
+                printf("Wrong input!\n");
+                continue;
+            }
+            if(strcmp(code, tmp) == 0) {
+                printf("Congratz! You did it!\n");
+                return 0;
+            }
+            // printf("tmp: %s\n", tmp);
+            break;
+        }
+    }
     return 0;
 }
