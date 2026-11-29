@@ -19,14 +19,20 @@ char my_itoa(int my_integer){
     }
 }
 
-int validate_stdin(char* tmp, int index){
+int validate_stdin(char* input, int index){
     if(index != 4) return 1;
 
     for (int t = 0; t < index; t++) 
-        if (tmp[t] < '0' || tmp[t] > '8') return 1;
+        if (input[t] < '0' || input[t] > '8') return 1;
 
     return 0;
 }
+
+// void my_strcpy(char* a, char* b, int a_size){
+//     for (int i = 0; i < a_size; i++) {
+//         a[i] = b[i];
+//     }
+// }
 
 int main(int ac, char** av){
     srand(time(NULL));
@@ -37,8 +43,8 @@ int main(int ac, char** av){
         if(strcmp(av[i], "-t") == 0) attemps = atoi(av[i+1]);
     }
 
+    char tmp[5];
     if (code == NULL) {
-        char tmp[5];
         for (int k = 0; k < 4; k++)
             tmp[k] = my_itoa(rand() % 9);
         tmp[4] = '\0';
@@ -54,16 +60,16 @@ int main(int ac, char** av){
             char c;
             int read_output = 1;
             int index = 0;
-            char tmp[10];
+            char input[100];
             while (read_output > 0) {
                 read_output = read(0, &c, 1);
                 if(c == '\n') break;
                 if(index < 10){
-                    tmp[index] = c;
+                    input[index] = c;
                     index++;
                 }
             }
-            tmp[index] = '\0';
+            input[index] = '\0';
             if (read_output <= 0) {
                 return 0;
             }
@@ -72,21 +78,22 @@ int main(int ac, char** av){
             //     continue;
             // }
             // for (int t = 0; t < index; t++) {
-            //     if (tmp[t] < '0' || tmp[t] > '8') {
+            //     if (input[t] < '0' || input[t] > '8') {
             //         printf("Wrong input!\n");
             //         continue;
             //     }
             // }
-            // printf("COMPARE {%d}\n", strcmp(code, tmp));
-            if (validate_stdin(tmp, index) == 1) {
+            // printf("COMPARE {%d}\n", strcmp(code, input));
+
+            if (validate_stdin(input, index) == 1) {
                 printf("Wrong input!\n");
                 continue;
             }
-            if(strcmp(code, tmp) == 0) {
+            if(strcmp(code, input) == 0) {
                 printf("Congratz! You did it!\n");
                 return 0;
             }
-            // printf("tmp: %s\n", tmp);
+
             break;
         }
     }
