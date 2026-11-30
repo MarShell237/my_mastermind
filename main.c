@@ -51,7 +51,7 @@ int main(int ac, char** av){
         code = tmp;
     }
 
-    printf("code: %s, attemps: %d\n", code, attemps);
+    // printf("code: %s, attemps: %d\n", code, attemps);
     printf("Will you find the secret code?\nPlease enter a valid guess\n");
     for (int l = 0; l < attemps; l++) {
         printf("---\nRound %d\n", l);
@@ -89,13 +89,27 @@ int main(int ac, char** av){
                 printf("Wrong input!\n");
                 continue;
             }
+
             if(strcmp(code, input) == 0) {
                 printf("Congratz! You did it!\n");
                 return 0;
             }
 
+            int well_placed = 0;
+            int misplaced = 0;
+            for (int t = 0; t < 4; t++) {
+                if (code[t] == input[t]) well_placed++;
+                for (int u = 0; u < 4; u++)
+                    if (code[t] == input[u] && t != u) {
+                        misplaced++;
+                        input[u] = '9';
+                    }
+            }
+            printf("Well placed pieces: %d\nMisplaced pieces: %d\n", well_placed, misplaced);
+
             break;
         }
     }
+    // printf("the code was: %s", code);
     return 0;
 }
