@@ -28,12 +28,6 @@ int validate_stdin(char* input, int index){
     return 0;
 }
 
-// void my_strcpy(char* a, char* b, int a_size){
-//     for (int i = 0; i < a_size; i++) {
-//         a[i] = b[i];
-//     }
-// }
-
 int main(int ac, char** av){
     srand(time(NULL));
     int attemps = 10;
@@ -51,16 +45,14 @@ int main(int ac, char** av){
         code = tmp;
     }
 
-    // printf("code: %s, attemps: %d\n", code, attemps);
     printf("Will you find the secret code?\nPlease enter a valid guess\n");
     for (int l = 0; l < attemps; l++) {
         printf("---\nRound %d\n", l);
         while (1) {
-            // printf(">");
             char c;
             int read_output = 1;
             int index = 0;
-            char input[100];
+            char input[10];
             while (read_output > 0) {
                 read_output = read(0, &c, 1);
                 if(c == '\n') break;
@@ -70,20 +62,8 @@ int main(int ac, char** av){
                 }
             }
             input[index] = '\0';
-            if (read_output <= 0) {
-                return 0;
-            }
-            // if(index != 4){
-            //     printf("Wrong input!\n");
-            //     continue;
-            // }
-            // for (int t = 0; t < index; t++) {
-            //     if (input[t] < '0' || input[t] > '8') {
-            //         printf("Wrong input!\n");
-            //         continue;
-            //     }
-            // }
-            // printf("COMPARE {%d}\n", strcmp(code, input));
+
+            if (read_output <= 0) return 0;
 
             if (validate_stdin(input, index) == 1) {
                 printf("Wrong input!\n");
@@ -105,11 +85,11 @@ int main(int ac, char** av){
                         input[u] = '9';
                     }
             }
+
             printf("Well placed pieces: %d\nMisplaced pieces: %d\n", well_placed, misplaced);
 
             break;
         }
     }
-    // printf("the code was: %s", code);
     return 0;
 }
