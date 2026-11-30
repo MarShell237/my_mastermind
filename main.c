@@ -19,6 +19,23 @@ char my_itoa(int my_integer){
     }
 }
 
+void get_stdin(char input[10], int r_output[2]){
+    char c;
+    int read_output = 1;
+    int index = 0;
+    while (read_output > 0) {
+        read_output = read(0, &c, 1);
+        if(c == '\n') break;
+        if(index < 10){
+            input[index] = c;
+            index++;
+        }
+    }
+    input[index] = '\0';
+    r_output[0] = read_output;
+    r_output[1] = index;
+}
+
 int validate_stdin(char* input, int index){
     if(index != 4) return 1;
 
@@ -26,6 +43,21 @@ int validate_stdin(char* input, int index){
         if (input[t] < '0' || input[t] > '8') return 1;
 
     return 0;
+}
+
+void calculate_placed(char* code, char* input){
+    int well_placed = 0;
+    int misplaced = 0;
+    for (int t = 0; t < 4; t++) {
+        if (code[t] == input[t]) well_placed++;
+        for (int u = 0; u < 4; u++)
+            if (code[t] == input[u] && t != u) {
+                misplaced++;
+                input[u] = '9';
+            }
+    }
+
+    printf("Well placed pieces: %d\nMisplaced pieces: %d\n", well_placed, misplaced);
 }
 
 int main(int ac, char** av){
@@ -49,23 +81,13 @@ int main(int ac, char** av){
     for (int l = 0; l < attemps; l++) {
         printf("---\nRound %d\n", l);
         while (1) {
-            char c;
-            int read_output = 1;
-            int index = 0;
             char input[10];
-            while (read_output > 0) {
-                read_output = read(0, &c, 1);
-                if(c == '\n') break;
-                if(index < 10){
-                    input[index] = c;
-                    index++;
-                }
-            }
-            input[index] = '\0';
+            int r_output[2];
+            get_stdin(input, r_output);
 
-            if (read_output <= 0) return 0;
+            if (r_output[0] <= 0) return 0;
 
-            if (validate_stdin(input, index) == 1) {
+            if (validate_stdin(input, r_output[1]) == 1) {
                 printf("Wrong input!\n");
                 continue;
             }
@@ -75,18 +97,7 @@ int main(int ac, char** av){
                 return 0;
             }
 
-            int well_placed = 0;
-            int misplaced = 0;
-            for (int t = 0; t < 4; t++) {
-                if (code[t] == input[t]) well_placed++;
-                for (int u = 0; u < 4; u++)
-                    if (code[t] == input[u] && t != u) {
-                        misplaced++;
-                        input[u] = '9';
-                    }
-            }
-
-            printf("Well placed pieces: %d\nMisplaced pieces: %d\n", well_placed, misplaced);
+            calculate_placed(code, input);
 
             break;
         }
