@@ -1,7 +1,7 @@
 TARGET = my_mastermind
 CFLAGS = -Wall -Wextra -Werror
-SRC = main.c
-OBJ = main.o
+SRC = main.c my_mastermind_lib.c
+OBJ = main.o my_mastermind_lib.o
 
 all : $(TARGET)
 
