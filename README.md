@@ -35,6 +35,7 @@ the output will are
 1. main.o
 2. my_mastermin_lib.o
 3. my_mastermind
+
 you can remove all this compile file with this command
 ```
 make fclean
